@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MR.CAR</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#070E17;color:#EAF1F8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;overflow-x:hidden}
+#app{min-height:100%;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(180deg,#070E17 70%,rgba(7,14,23,.86));border-bottom:1px solid #16283C}
+#back{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid #1D3149;background:#0E1A28;color:#E8C252;font-size:22px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer}
+#back.on{display:flex}
+#hdrTitle{font-size:16px;font-weight:700}
+#hdrSub{font-size:11px;color:#7C93AC;margin-top:1px}
+main{flex:1;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.hero{text-align:center;padding:22px 0 18px}
+.mark{position:relative;overflow:hidden;width:104px;height:104px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(120% 120% at 30% 20%,#132437,#080F18 70%);border:2px solid #E8C252;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(232,194,82,.07),0 14px 34px rgba(0,0,0,.55)}
+.mark span{font-size:19px;font-weight:800;color:#E8C252;letter-spacing:.5px}
+.mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;background:#0A1622}
+.hero h1{margin:0;font-size:26px;letter-spacing:2px;color:#E8C252;font-weight:800}
+.hero p{margin:6px 0 0;font-size:13px;color:#7C93AC;letter-spacing:1px}
+.tiles{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.tile{position:relative;display:block;width:100%;text-align:right;cursor:pointer;border-radius:20px;padding:20px 18px;border:1px solid #1D3149;background:#0E1A28;overflow:hidden;transition:transform .12s ease}
+.tile:active{transform:scale(.985)}
+.tile.gold{background:linear-gradient(135deg,#1A1608,#0E1A28 55%);border-color:#3E3316}
+.tile.gold::after{content:"";position:absolute;inset:auto -30% -60% auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(232,194,82,.20),transparent 70%)}
+.tile.teal{background:linear-gradient(135deg,#08191C,#0E1A28 55%);border-color:#14413F}
+.tile.teal::after{content:"";position:absolute;inset:auto -30% -60% auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(56,214,200,.18),transparent 70%)}
+.tile .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:12px}
+.tile.gold .ic{background:rgba(232,194,82,.14);border:1px solid rgba(232,194,82,.35)}
+.tile.teal .ic{background:rgba(56,214,200,.12);border:1px solid rgba(56,214,200,.3)}
+.tile h2{margin:0;font-size:20px;font-weight:800}
+.tile.gold h2{color:#E8C252}
+.tile.teal h2{color:#38D6C8}
+.tile p{margin:5px 0 0;font-size:12.5px;color:#8CA3BC}
+.tile .arw{position:absolute;left:18px;bottom:20px;font-size:18px;color:#40556E}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid #1D3149;background:#0E1A28;cursor:pointer;transition:transform .12s ease}
+.row:active{transform:scale(.985)}
+.row .th{width:58px;height:58px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#0A1622;display:flex;align-items:center;justify-content:center;font-size:20px}
+.row .th img{width:100%;height:100%;object-fit:cover;display:block}
+.row .txt{flex:1;min-width:0}
+.row h3{margin:0;font-size:15px;font-weight:700}
+.row p{margin:3px 0 0;font-size:12px;color:#7C93AC}
+.row .cnt{font-size:11px;color:#E8C252;background:rgba(232,194,82,.1);border:1px solid rgba(232,194,82,.28);border-radius:20px;padding:3px 9px;flex:0 0 auto}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sub{position:relative;border-radius:16px;border:1px solid #1D3149;background:#0E1A28;padding:14px 12px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .12s ease;overflow:hidden}
+.sub:active{transform:scale(.98)}
+.sub .nm{font-size:14.5px;font-weight:700;line-height:1.35}
+.sub .en{font-size:10.5px;color:#6B829C;margin-top:4px;letter-spacing:.3px}
+.sub .mt{font-size:11px;color:#8CA3BC;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.sub .mt b{color:#E8C252;font-weight:700}
+.sub.empty{opacity:.55}
+.sub .dot{position:absolute;top:12px;left:12px;width:7px;height:7px;border-radius:50%;background:#38D6C8;box-shadow:0 0 10px rgba(56,214,200,.7)}
+.sub.empty .dot{background:#2A3E54;box-shadow:none}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vcard{min-width:0;max-width:100%;border-radius:16px;border:1px solid #1D3149;background:#0E1A28;overflow:hidden;display:flex;flex-direction:column}
+.vcard.h{grid-column:1/-1}
+.poster{position:relative;width:100%;background:#0A1622;display:block;cursor:pointer;overflow:hidden}
+.vcard .poster{aspect-ratio:9/16}
+.vcard.h .poster{aspect-ratio:16/9}
+.vgrid>article{min-width:0}
+img{max-width:100%}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;min-width:0;max-width:none}
+.poster .ph{position:absolute;inset:0;background:linear-gradient(135deg,#152A3F,#0A1622 65%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
+.poster .ph span{font-size:12px;font-weight:800;letter-spacing:3px;color:#2C4A69}
+.poster .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.poster .pl i{width:46px;height:46px;border-radius:50%;background:rgba(7,14,23,.72);border:1.5px solid rgba(232,194,82,.85);display:flex;align-items:center;justify-content:center;color:#E8C252;font-size:17px;font-style:normal;padding-right:3px}
+.badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;color:#071018;background:#E8C252;border-radius:20px;padding:3px 8px}
+.vbody{padding:9px 10px 11px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vbody h3{margin:0;font-size:13px;font-weight:700;line-height:1.35}
+.acts{display:flex;gap:7px;margin-top:auto}
+.btn{flex:1;border:0;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.btn.gold{background:#E8C252;color:#17130A}
+.btn.ghost{background:#132437;color:#A9BED4;border:1px solid #1D3149}
+.btn:active{opacity:.82}
+
+
+#qsheet{position:fixed;inset:0;background:rgba(3,8,14,.78);z-index:800;display:none;align-items:flex-end}
+#qsheet.on{display:flex}
+#qsheet .qbox{width:100%;background:#0E1A28;border-top-left-radius:20px;border-top-right-radius:20px;padding:16px 14px 20px;border-top:1px solid #1D3149}
+#qsheet h4{margin:0 0 4px;font-size:14px;color:#EAF1F8}
+#qsheet p{margin:0 0 12px;font-size:11.5px;color:#8CA3BC}
+.qrow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#132437;border:1px solid #1D3149;color:#EAF1F8;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:13px;margin-bottom:8px;cursor:pointer}
+.qrow bdi{color:#E8C252;font-size:12px}
+.qcancel{width:100%;background:transparent;border:1px solid #24384F;color:#8CA3BC;border-radius:12px;padding:11px;font-family:inherit;font-size:12.5px;cursor:pointer}
+
+#fsview{position:fixed;inset:0;background:#000;z-index:900;display:none;align-items:center;justify-content:center}
+#fsview.on{display:flex}
+#fsview video{width:100%;height:100%;object-fit:contain;background:#000}
+#fsview .fsx{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(7,14,23,.8);border:1px solid rgba(232,194,82,.6);color:#E8C252;font-size:20px;line-height:1;font-family:inherit;cursor:pointer}
+
+#fsview .fsc{position:absolute;bottom:64px;left:0;right:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+#fsview .spd{background:rgba(7,14,23,.82);border:1px solid #24384F;color:#A9BED4;border-radius:20px;padding:6px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+#fsview .spd.on{background:#E8C252;color:#17130A;border-color:#E8C252;font-weight:700}
+#fsview .fsz{position:absolute;top:18px;left:60px;right:60px;text-align:left;color:#8CA3BC;font-size:11.5px;line-height:1.4}
+.acts{display:flex;gap:7px;margin-top:auto;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:44%}
+.vpair{margin-bottom:18px}
+.vpair .file{margin-top:8px}
+
+video{width:100%;display:block;background:#000}
+.vcard.h video{max-height:60vh}
+details.cap{border-top:1px solid #16283C;padding:0 10px}
+details.cap summary{list-style:none;cursor:pointer;font-size:11.5px;color:#8CA3BC;padding:9px 0}
+details.cap summary::-webkit-details-marker{display:none}
+details.cap pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.75;color:#C8D8E8;margin:0 0 10px;max-height:230px;overflow:auto}
+.copy{width:100%;margin:0 0 10px;background:#132437;border:1px solid #1D3149;color:#A9BED4;border-radius:9px;padding:7px;font-size:11.5px;font-family:inherit;cursor:pointer}
+.files{margin-top:16px}
+.files h4{margin:0 0 9px;font-size:13px;color:#8CA3BC;font-weight:600;display:flex;align-items:center;gap:7px}
+.files h4::before{content:"";width:3px;height:13px;border-radius:2px;background:#E8C252}
+.file{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;border:1px solid #1D3149;background:#0E1A28;margin-bottom:8px;cursor:pointer}
+.file:active{opacity:.8}
+.file .fi{width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:rgba(232,194,82,.1);border:1px solid rgba(232,194,82,.25);color:#E8C252;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.file .fn{flex:1;min-width:0;font-size:12.5px;line-height:1.4;word-break:break-word}
+.file .fs{font-size:10.5px;color:#6B829C;flex:0 0 auto}
+.hint{margin-top:16px;font-size:11.5px;line-height:1.8;color:#5E7590;border:1px dashed #1D3149;border-radius:12px;padding:11px 12px}
+.linker{display:flex;align-items:center;gap:10px;margin-top:14px;padding:13px 14px;border-radius:16px;border:1px solid #24384F;background:#0C1724;cursor:pointer}
+.linker:active{opacity:.85}
+.linker .lk{flex:1;min-width:0}
+.linker .lk b{display:block;font-size:13.5px;color:#E8C252;font-weight:700}
+.linker .lk span{display:block;font-size:11.5px;color:#6B829C;margin-top:3px}
+.linker .lka{color:#40556E;font-size:18px}
+.empty{padding:34px 10px;text-align:center;color:#5E7590;font-size:13px;line-height:1.9}
+.fade{}
+#prep{position:fixed;inset:0;background:#070E17;display:none;align-items:center;justify-content:center;z-index:50}
+#prep.on{display:flex}
+#prep .pbox{text-align:center}
+#prep .spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:3px solid #1D3149;border-top-color:#E8C252;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#prep b{display:block;font-size:16px;color:#E8C252}
+#prep span{display:block;margin-top:6px;font-size:12px;color:#6B829C}
+</style></head>
+<body>
+<div id="app">
+  <header>
+    <button id="back" onclick="goBack()">›</button>
+    <div style="flex:1;min-width:0">
+      <div id="hdrTitle">MR.CAR</div>
+      <div id="hdrSub"></div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <div id="prep"><div class="pbox"><div class="spin"></div><b>بجهز الفيديوهات</b><span>دقيقة واحدة أول مرة بس</span></div></div>
+</div>
+<script id="app-data" type="application/json">{"brand": "MR.CAR", "appName": "Mohamed Ragheb", "tagline": "MR.CAR", "qaherTitle": "مستر كار", "qaherSub": "سلسلات قناة MR.CAR", "curriculumTitle": "المنهج", "curriculumSub": "9 مواد · محاضرات وملفات", "qaher": [{"id": "cars", "title": "عربيات الشارع المصري", "en": "Egyptian Street Cars", "note": "كل عربية عملنا لها ريفيو.", "videos": [{"title": "نيسان صني N16", "src": "videos/sunny-n16-v2-611fa859.mp4", "key": "sunny-n16-v2-611fa859", "cover": "covers/sunny-n16-v2-611fa859.jpg", "caption": "صني N16، العربية اللي كل مصري تقريباً اتعلم السواقة عليها.\nياباني، ميكانيكا بسيطة، وقطع غيارها في كل حتة، وسعرها في المتناول.\nفي الفيديو: قصتها في مصر من 2004 لـ2016، الموتور الـ1600 الـ118 حصان، الفتيس، والوزن 1,120 كيلو والتنك 50 لتر.\nوكمان مميزاتها وعيوبها بصراحة، والخلاصة في الآخر.\nلو ركبت صني N16 قبل كده قولي رأيك في الكومنتات.\n#نيسان_صني #صني_N16 #MR_CAR #عربيات #مستعمل #مصر", "vertical": true, "size": 10.5}, {"title": "لانسر بومة", "src": "videos/lancer-puma-final-236cd847.mp4", "key": "lancer-puma-final-236cd847", "cover": "covers/lancer-puma-final-236cd847.jpg", "caption": "", "vertical": true, "size": 13.2}, {"title": "إلنترا HD", "src": "videos/elantra-hd-6f2ab10e.mp4", "key": "elantra-hd-6f2ab10e", "cover": "covers/elantra-hd-6f2ab10e.jpg", "caption": "", "vertical": true, "size": 9.4}, {"title": "إلنترا MD", "src": "videos/elantra-md-v3-88ff2c21.mp4", "key": "elantra-md-v3-88ff2c21", "cover": "covers/elantra-md-v3-88ff2c21.jpg", "caption": "", "vertical": true, "size": 9.1}, {"title": "إلنترا AD", "src": "videos/elantra-ad-web-92b97836.mp4", "key": "elantra-ad-web-92b97836", "cover": "covers/elantra-ad-web-92b97836.jpg", "caption": "", "vertical": true, "size": 8.6}, {"title": "إلنترا CN7", "src": "videos/elantra-cn7-web-2c3f3565.mp4", "key": "elantra-cn7-web-2c3f3565", "cover": "covers/elantra-cn7-web-2c3f3565.jpg", "caption": "", "vertical": true, "size": 9.6}, {"title": "توكسون NX4", "src": "videos/tucson-nx4-77a97e39.mp4", "key": "tucson-nx4-77a97e39", "cover": "covers/tucson-nx4-77a97e39.jpg", "caption": "هيونداي توسان الشكل الجديد 2025 - مواصفات ومميزات وعيوب\nمحرك 1600 تيربو 180 حصان، فتيس 7 سرعات، شنطة 503 لتر، وخلوص أرضي 170 مللي.\n#توسان #هيونداي_توسان #سيارات #توكيلات #mrcar", "vertical": true, "size": 11.5}, {"title": "توكسون JM", "src": "videos/tucson-jm-v3-9a9a603a.mp4", "key": "tucson-jm-v3-9a9a603a", "cover": "covers/tucson-jm-v3-9a9a603a.jpg", "caption": "هيونداي توسان الشكل الأول (2004-2009) مراجعة كاملة: الموتور 2000 سي سي 140 حصان، الفتيس الأوتوماتيك، الأبعاد والشنطة، وأهم المميزات والعيوب قبل ما تشتري مستعمل. لو بتدور على SUV قطع غيارها في كل حتة وميكانيكا بسيطة، الفيديو ده ليك.\n#mrcar #هيونداي #توسان #مستعمل #سيارات", "vertical": true, "size": 9.2}, {"title": "توكسون LM", "src": "videos/tucson-lm-v2-20419f75.mp4", "key": "tucson-lm-v2-20419f75", "cover": "covers/tucson-lm-v2-20419f75.jpg", "caption": "هيونداي ix35 (2010-2015) مراجعة كاملة: موتورين 1600 و2000، الفتيس الأوتوماتيك، الأبعاد، وأهم المميزات والعيوب قبل ما تشتري مستعمل. لو بتدور على SUV عائلية شكلها لافت وكابينتها واسعة، الفيديو ده ليك.\n\n#mrcar #هيونداي #توسان #ix35 #مستعمل", "vertical": true, "size": 9.1}, {"title": "سيراتو TD", "src": "videos/cerato-td-v3-4d03ecd9.mp4", "key": "cerato-td-v3-4d03ecd9", "cover": "covers/cerato-td-v3-4d03ecd9.jpg", "caption": "كيا سيراتو الشكل القديم (2009-2013)، مراجعة من MR.CAR\n\nلو بتدور على سيدان مستعملة قطع غيارها في كل حتة وسعرها في المتناول، كيا سيراتو الشكل القديم واحدة من أشهر اختيارات السوق المصري.\n\nفي الفيديو:\nالجيل التاني، الكود بتاعه TD\nالموتور 1600 سي سي، 124 حصان، عزم 156 نيوتن متر\nمانيوال 5 سرعات أو أوتوماتيك 4\nالخلوص الأرضي 150 مللي، الشنطة 415 لتر، الوزن 1250 كيلو\n5 مميزات و5 عيوب، والخلاصة\n\nعيوبها بصراحة: واطية على الأرض فبتحك في المطبات، والعفشة ناشفة، والكنبة الخلفية ضيقة، واستهلاك البنزين مش أحسن حاجة، وصوت المحرك عالي والعزل ضعيف.\n\nلو ركبت سيراتو الشكل القديم قولنا رأيك في الكومنتات.\n#كيا_سيراتو #سيراتو #سيارات_مستعملة #كيا #MR_CAR #مصر", "vertical": true, "size": 9.2}, {"title": "سيراتو YD", "src": "videos/cerato-yd-v4-72581ceb.mp4", "key": "cerato-yd-v4-72581ceb", "cover": "covers/cerato-yd-v4-72581ceb.jpg", "caption": "كيا سيراتو الشكل التالت (2013-2018) مراجعة كاملة: الموتور 1600 سي سي 130 حصان، الفتيس الأوتوماتيك 6 سرعات، الأبعاد والشنطة، وأهم المميزات والعيوب قبل ما تشتري مستعمل. لو بتدور على سيدان عائلية قطع غيارها في كل حتة، الفيديو ده ليك.\n#mrcar #كيا #سيراتو #مستعمل #سيارات", "vertical": true, "size": 8.8}, {"title": "سيراتو BD", "src": "videos/cerato-bd-v2-a8d81aee.mp4", "key": "cerato-bd-v2-a8d81aee", "cover": "covers/cerato-bd-v2-a8d81aee.jpg", "caption": "كيا سيراتو الشكل الرابع (2019-2025) مراجعة كاملة: الموتور 1600 سي سي 130 حصان، الفتيس الأوتوماتيك، الأبعاد والشنطة، وأهم المميزات والعيوب قبل ما تشتري مستعمل. لو بتدور على سيدان عائلية فيها تكنولوجيا أحدث، الفيديو ده ليك.\n#mrcar #كيا #سيراتو #مستعمل #سيارات", "vertical": true, "size": 8.2}]}, {"id": "susp", "title": "سلسلة العفشة", "en": "Suspension", "note": "أنواع العفشة، واحد واحد.", "videos": [{"title": "ماكفرسون", "src": "videos/susp-1-macpherson-2acae152.mp4", "key": "susp-1-macpherson-2acae152", "cover": "covers/susp-1-macpherson-2acae152.jpg", "caption": "أشهر عفشة في العالم كله، وأغلب العربيات اللي بتركبها كل يوم قدامها ماكفرسون. الفيديو ده يفهمك هي بتشتغل إزاي، وإيه مميزاتها وعيوبها، وامتى تقلق منها وانت بتشتري مستعمل.\n\n#mrcar #عفشة #ماكفرسون #ميكانيكا #مستعمل", "vertical": true, "size": 6.5}, {"title": "دبل وش بون", "src": "videos/susp-2-wishbone-31ad27db.mp4", "key": "susp-2-wishbone-31ad27db", "cover": "covers/susp-2-wishbone-31ad27db.jpg", "caption": "عفشة الدوبل ويش بون: الذراعين اللي على شكل حرف A اللي هتلاقيهم تحت العربيات الدفع الرباعي والرياضية. إيه اللي بتعمله، وليه ثباتها أحسن، وإيه اللي هتدفعه فيه.\n#mrcar #عفشة #دوبلو_بون #دفع_رباعي #مستعمل", "vertical": true, "size": 5.4}, {"title": "مالتي لينك", "src": "videos/susp-3-multilink-b53fbd4b.mp4", "key": "susp-3-multilink-b53fbd4b", "cover": "covers/susp-3-multilink-b53fbd4b.jpg", "caption": "الملتي لينك: العفشة اللي بقت في أغلب العربيات الغالية.\nكل عجلة ماسكة في تلاتة أو أربعة أذرع، كل ذراع شايل شغلة واحدة، عشان كده الراحة والثبات بيتظبطوا كل واحد لوحده.\nالمميزات: مساحة أكبر في الشنطة والكابينة، ومطبات بتوصل للكابينة أقل من الدوبل ويش بون.\nالعيوب: قطع وبوشات أكتر، فالصيانة أغلى، ومحتاجة حد فاهم في الزوايا.\nوإنت شوفت عربية ملتي لينك قبل كده؟ قولي في الكومنتات.\n#MR_CAR #عفشة #ملتي_لينك", "vertical": true, "size": 8.5}, {"title": "تورشن بيم", "src": "videos/susp-torsion-3d-pbr8-4a01d62a.mp4", "key": "susp-torsion-3d-pbr8-4a01d62a", "cover": "covers/susp-torsion-3d-pbr8-4a01d62a.jpg", "caption": "التورشن بيم: البيم اللي بيوصل العجلتين ببعض، وأرخص عفشة في السوق.\nرأيي: للاستخدام اليومي والمدينة هو كفاية وزيادة، بس لو بتحب الملفات السريعة المستقل هيفرق معاك.\n#mrcar #تورشن_بيم #عفشة #عربيات #ميكانيكا", "vertical": true, "size": 5.8}, {"title": "سوست ورق", "src": "videos/susp-5-leaf-fcc6e60e.mp4", "key": "susp-5-leaf-fcc6e60e", "cover": "covers/susp-5-leaf-fcc6e60e.jpg", "caption": "السوستة الورقية: الورق اللي شايل المحور.\nهتلاقيها تحت البيك أب والميكروباص والنقل: سوستة طويلة من ورق راكبة فوق محور واحد واصل بين العجلتين.\nالمميزات: بتشيل حمل تقيل جدًا، بسيطة وقوية، ولو ورقة كسرت بتتغير لوحدها.\nالعيوب: مطب واحد بيحرك العربية كلها، والراحة والثبات في الملفات أقل من أي عفشة مستقلة.\nوإنت ركبت بيك أب بورق قبل كده؟ قولي في الكومنتات.\n#MR_CAR #عفشة #سوستة_ورقية", "vertical": true, "size": 7.0}]}, {"id": "stage", "title": "سلسلة الاستيدج", "en": "Stage Tuning", "note": "استيدج 1 سوفتوير، واستيدج 2 قطع وبرمجة.", "videos": [{"title": "استيدج 1", "src": "videos/stage1-look5-full-deliver-095d6e42.mp4", "key": "stage1-look5-full-deliver-095d6e42", "cover": "covers/stage1-look5-full-deliver-095d6e42.jpg", "caption": "الستيج وان تعديل سوفتوير بس، على نفس قطع العربية الأصلية، ومن غير ما تفتح الموتور. المكسب عادة في حدود عشرة لخمستاشر في المية، وعزم أقوى في النص وسحب أحسن. بس محتاج بنزين أوكتان أعلى، والضمان بيروح، ومش أي حد يلعب في الكنترول.\n#mrcar #ستيج_وان #تعديل_عربيات #عربيات #ميكانيكا", "vertical": true, "size": 10.4}, {"title": "استيدج 2", "src": "videos/s2_stage2_final-086d22a2.mp4", "key": "s2_stage2_final-086d22a2", "cover": "covers/s2_stage2_final-086d22a2.jpg", "caption": "استيدج 2 مش سوفتوير أقوى — دي قطع بتتحط الأول، وبعدها البرمجة على القطع دي.\n\n• استيدج 1 سوفتوير لوحده\n• استيدج 2 بيبدأ من القطع والبرمجة عليها\n\nأقل حاجة في استيدج 2: داون بايب تدفق عالي، وانتركولر أكبر، وبعدهم الملف.\nالداون بايب بيقلل الضغط ورا التربو، فالتربو بيلف أسرع. والانتركولر الأكبر بيمنع الهوا يسخن، فالعربية تسحب زي أول مرة في اللفة التالتة.\nالفلتر والشكمان الكامل بيزودوا حاجة بسيطة، 5 لـ8 حصان، مش هما اللي بيعملوا الفرق.\n\nمقارنة واحدة على M2: استيدج 1 طلعت 38 حصان، واستيدج 2 بـ 75. بس البنزين والقطع اتغيروا في نفس المقارنة، فدي مش قاعدة.\n\nومش لكل عربية: لو عربيتك مش تيربو، أو الفتيس أو الدبرياج تعبانين، أو لسه بتدفع فيها، استنى.\n\nفولو ولايك لو عجبك، واستناني في فيديو جديد.\nMR.CAR — Mohamed Ragheb\n\nفيديوهات Pexels، مؤثرات Mixkit، صهيل Wikimedia Commons (public domain).", "vertical": true, "size": 12.1}]}], "curriculum": [{"id": "english", "title": "إنجليزي", "en": "English Language", "videos": [{"title": "فيديو 1 — الأسماء", "src": "english/v01-nouns.mp4", "key": "v01-nouns", "cover": "covers/cv-v01-nouns.jpg", "caption": "", "vertical": false, "size": 11.0}, {"title": "فيديو 2 — الأفعال", "src": "english/v02-verbs.mp4", "key": "v02-verbs", "cover": "covers/cv-v02-verbs.jpg", "caption": "", "vertical": false, "size": 12.2}, {"title": "فيديو 3 — أفعال مركبة وصفات", "src": "english/v03-phrasal-adjectives.mp4", "key": "v03-phrasal-adjectives", "cover": "covers/cv-v03-phrasal-adjectives.jpg", "caption": "", "vertical": false, "size": 12.6}, {"title": "فيديو 4 — حروف الجر والربط", "src": "english/v04-prepositions-conjunctions.mp4", "key": "v04-prepositions-conjunctions", "cover": "covers/cv-v04-prepositions-conjunctions.jpg", "caption": "", "vertical": false, "size": 8.4}, {"title": "فيديو 5 — العبارات والجمل", "src": "english/v05-phrases-sentences.mp4", "key": "v05-phrases-sentences", "cover": "covers/cv-v05-phrases-sentences.jpg", "caption": "", "vertical": false, "size": 8.8}, {"title": "فيديو 6 — كتابة الفقرات 1", "src": "english/v06-paragraphs-1.mp4", "key": "v06-paragraphs-1", "cover": "covers/cv-v06-paragraphs-1.jpg", "caption": "", "vertical": false, "size": 15.0}, {"title": "فيديو 7 — أنماط الترتيب", "src": "english/v07-patterns.mp4", "key": "v07-patterns", "cover": "covers/cv-v07-patterns.jpg", "caption": "", "vertical": false, "size": 9.1}, {"title": "فيديو 8 — التعبيرات الاصطلاحية", "src": "english/v08-idioms.mp4", "key": "v08-idioms", "cover": "covers/cv-v08-idioms.jpg", "caption": "", "vertical": false, "size": 13.1}, {"title": "فيديو 9 — القراءة 1", "src": "english/v09-reading-1.mp4", "key": "v09-reading-1", "cover": "covers/cv-v09-reading-1.jpg", "caption": "", "vertical": false, "size": 6.9}, {"title": "فيديو 10 — القراءة 2", "src": "english/v10-reading-2.mp4", "key": "v10-reading-2", "cover": "covers/cv-v10-reading-2.jpg", "caption": "", "vertical": false, "size": 5.5}, {"title": "فيديو 11 — حل بنك الكويز", "src": "english/v11-quiz2-solutions.mp4", "key": "v11-quiz2-solutions", "cover": "covers/eng-11.jpg", "caption": "", "vertical": false, "size": 10.1}], "files": [{"title": "PDF فيديو 1 — صفحة 2 لـ 11", "src": "english/pdf01.pdf", "size": "1.2 MB"}, {"title": "PDF فيديو 2 — صفحة 12 لـ 20", "src": "english/pdf02.pdf", "size": "1.0 MB"}, {"title": "PDF فيديو 3 — صفحة 21 لـ 29", "src": "english/pdf03.pdf", "size": "2.0 MB"}, {"title": "PDF فيديو 4 — صفحة 30 لـ 38", "src": "english/pdf04.pdf", "size": "2.1 MB"}, {"title": "PDF فيديو 5 — صفحة 39 لـ 47", "src": "english/pdf05.pdf", "size": "2.1 MB"}, {"title": "PDF فيديو 6 — صفحة 49 لـ 56", "src": "english/pdf06.pdf", "size": "2.0 MB"}, {"title": "PDF فيديو 7 — صفحة 57 لـ 63", "src": "english/pdf07.pdf", "size": "1.6 MB"}, {"title": "PDF فيديو 8 — صفحة 64 لـ 70", "src": "english/pdf08.pdf", "size": "1.0 MB"}, {"title": "PDF فيديو 9 — صفحة 71 لـ 80", "src": "english/pdf09.pdf", "size": "2.5 MB"}, {"title": "PDF فيديو 10 — صفحة 81 لـ 89", "src": "english/pdf10.pdf", "size": "2.1 MB"}, {"title": "Question Bank", "src": "english/qb-question-bank.pdf", "size": "0.0 MB"}, {"title": "Quiz 2 Question Bank", "src": "english/qb-quiz2.pdf", "size": "0.0 MB"}, {"title": "Final Exam Question Bank", "src": "english/qb-final.pdf", "size": "0.1 MB"}]}, {"id": "organic", "title": "كيمياء عضوية", "en": "Organic Chemistry 1", "videos": [{"title": "محاضرة 1 — Introduction", "src": "videos/O1_Organic_Lecture_01-299911d8.mp4", "key": "O1_Organic_Lecture_01-299911d8", "cover": "covers/cv-o1.jpg", "caption": "", "vertical": false, "size": 17.4}, {"title": "محاضرة 2 — Introduction", "src": "videos/O2_Organic_Lecture_02_fit-113ef47d.mp4", "key": "O2_Organic_Lecture_02_fit-113ef47d", "cover": "covers/cv-o2.jpg", "caption": "", "vertical": false, "size": 17.8}], "files": [{"title": "Introduction (lecture 1, week 1)", "src": "files/Introduction-(lecture-1,-week-1)-(2).pdf", "size": "2.2 MB"}, {"title": "Introduction (lecture 2, week 2)", "src": "files/Introduction-(lecture-2,-week-2)-(1).pdf", "size": "1.9 MB"}, {"title": "Organic — Section 1 (slide by slide)", "src": "files/Organic-Section-1-slide-by-slide.pdf", "size": "0.4 MB"}, {"title": "Stereo 1", "src": "files/Stereo-1-(1).pdf", "size": "1.0 MB"}, {"title": "Stereochemistry — Notebook Summary", "src": "files/Stereochemistry_Notebook_Summary.pdf", "size": "0.3 MB"}, {"title": "Stereochemistry — Question Bank", "src": "files/Stereochemistry_Question_Bank-1.pdf", "size": "0.2 MB"}, {"title": "Organic — Lab 3", "src": "files/lab-3.pdf", "size": "0.4 MB"}, {"title": "Stereo 2 — 2026/2027", "src": "files/stereo-2-2026-2027.pdf", "size": "2.0 MB"}]}, {"id": "analytical", "title": "كيمياء تحليلية", "en": "Analytical Chemistry 1", "videos": [{"title": "محاضرة 1 — منار (المعايرة حمض-قاعدة)", "src": "videos/Manar_01_Telegram_720p-a1215ef4.mp4", "key": "Manar_01_Telegram_720p-a1215ef4", "cover": "covers/cv-manar1.jpg", "caption": "", "vertical": false, "size": 14.3}], "files": [{"title": "Acid–Base Titration — Manar (lecture 1)", "src": "files/Acid_base_titration_Manar_HUE_first_lecture_final_no_fawasel_1_3.pdf", "size": "1.8 MB"}]}, {"id": "medicinal", "title": "نباتات طبية", "en": "Medicinal Plants", "videos": [{"title": "محاضرة 1 — Cell Structure & Function", "src": "videos/M1_Medicinal_Lecture_01-2e5f7faf.mp4", "key": "M1_Medicinal_Lecture_01-2e5f7faf", "cover": "covers/cv-m1.jpg", "caption": "", "vertical": false, "size": 17.7}, {"title": "محاضرة 2 — Ergastic substances", "src": "videos/M2_Medicinal_Lecture_02-5e482e8c.mp4", "key": "M2_Medicinal_Lecture_02-5e482e8c", "cover": "covers/cv-m2.jpg", "caption": "", "vertical": false, "size": 11.7}], "files": [{"title": "Lecture 1 — Medicinal Plants", "src": "files/Lecture-1-Medicinal-Plants-(1).pdf", "size": "12.2 MB"}, {"title": "Lecture 2 — Medicinal Plants", "src": "files/Lecture-2-(1).pdf", "size": "10.3 MB"}]}, {"id": "cell", "title": "بيولوجي الخلية", "en": "Cell Biology", "videos": [], "files": [{"title": "Blood Cells", "src": "files/Blood-Cells--Section-4-(1).pdf", "size": "2.2 MB"}, {"title": "Blood Grouping", "src": "files/Blood-Grouping--Section-5.pdf", "size": "1.2 MB"}, {"title": "Mitosis", "src": "files/Mitosis---Section-7.pdf", "size": "0.9 MB"}, {"title": "osmosis", "src": "files/osmosis--Section-6-(2).pdf", "size": "1.1 MB"}]}, {"id": "it", "title": "تكنولوجيا المعلومات", "en": "IT", "videos": [], "files": []}, {"id": "orientation", "title": "أورينتيشن", "en": "Orientation", "videos": [], "files": []}, {"id": "terminology", "title": "تيرمينولوجي", "en": "Terminology", "videos": [], "files": []}, {"id": "human", "title": "حقوق إنسان", "en": "Human Rights", "videos": [], "files": []}], "misc": [{"title": "Questions", "src": "files/Questions---Section-1-(1).pdf", "size": "0.1 MB"}, {"title": "Questions", "src": "files/Questions---Section-2-(1).pdf", "size": "0.1 MB"}, {"title": "Questions", "src": "files/Questions---Section-4-(1).pdf", "size": "0.3 MB"}, {"title": "Questions", "src": "files/Questions---Section-6-(1).pdf", "size": "0.2 MB"}, {"title": "Questions", "src": "files/Questions--Section-3-(1).pdf", "size": "0.1 MB"}, {"title": "Questions", "src": "files/Questions--Section-5.pdf", "size": "0.2 MB"}, {"title": "جدول الامتحان النهائي", "src": "files/timetable.pdf", "size": "2.4 MB"}]}</script>
+<script>
+var D=JSON.parse(document.getElementById('app-data').textContent);
+var view=document.getElementById('view'),backBtn=document.getElementById('back');
+var hdrTitle=document.getElementById('hdrTitle'),hdrSub=document.getElementById('hdrSub');
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function setHdr(t,s){hdrTitle.textContent=t;hdrSub.textContent=s||'';}
+function goBack(){history.back();}
+function renderHome(){
+  backBtn.classList.remove('on');setHdr(D.appName,D.tagline);
+  var q=D.qaher.reduce(function(a,b){return a+b.videos.length;},0);
+  var c=D.curriculum.reduce(function(a,b){return a+b.videos.length;},0);
+  view.innerHTML='<div class="hero"><div class="mark"><span>MR</span><img src="profile.jpg" alt="" onerror="this.remove()"></div><h1>'+esc(D.appName)+'</h1><p>'+esc(D.tagline)+'</p></div>'+
+  '<div class="tiles">'+
+  '<div class="tile gold" onclick="openQaher()"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M3.2 13.4l1.5-4.1A2.2 2.2 0 016.8 8h10.4a2.2 2.2 0 012.1 1.3l1.5 4.1" stroke="#E8C252" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.6" y="13" width="18.8" height="5" rx="2" stroke="#E8C252" stroke-width="1.7"/><circle cx="6.6" cy="15.5" r="1.05" fill="#E8C252"/><circle cx="17.4" cy="15.5" r="1.05" fill="#E8C252"/></svg></div><h2>'+esc(D.qaherTitle)+'</h2><p>'+esc(D.qaherSub)+' · '+q+' فيديو</p><div class="arw">‹</div></div>'+
+  '<div class="tile teal" onclick="openCurriculum()"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 7.2C10.6 5.9 8.6 5.2 6.2 5.2H4.4v13.2h1.8c2.4 0 4.4.7 5.8 2 1.4-1.3 3.4-2 5.8-2h1.8V5.2h-1.8c-2.4 0-4.4.7-5.8 2z" stroke="#38D6C8" stroke-width="1.6" stroke-linejoin="round" fill="#38D6C8" fill-opacity=".12"/><path d="M12 7.2v13.2" stroke="#38D6C8" stroke-width="1.4"/></svg></div><h2>'+esc(D.curriculumTitle)+'</h2><p>'+esc(D.curriculumSub)+' · '+c+' فيديو</p><div class="arw">‹</div></div>'+
+  '<div class="empty" style="padding-top:20px">كل حاجة شغالة من غير نت</div>';
+}
+function openQaher(){history.pushState({s:'qaher'},'');renderQaher();}
+function renderQaher(){
+  backBtn.classList.add('on');setHdr(D.qaherTitle,D.qaherSub);
+  var h='<div class="rows">';
+  D.qaher.forEach(function(s){
+    var th=s.videos[0]&&s.videos[0].cover?'<img src="'+esc(s.videos[0].cover)+'">':'🏁';
+    h+='<div class="row" onclick="openSeries(\''+s.id+'\')"><div class="th">'+th+'</div><div class="txt"><h3>'+esc(s.title)+'</h3><p>'+esc(s.note)+'</p></div><div class="cnt">'+s.videos.length+'</div></div>';
+  });
+  view.innerHTML=h+'</div>';
+}
+function openSeries(id){history.pushState({s:'series',id:id},'');renderSeries(id);}
+function renderSeries(id){
+  var s=D.qaher.filter(function(x){return x.id===id;})[0];
+  backBtn.classList.add('on');setHdr(s.title,s.videos.length+' فيديو');
+  view.innerHTML='<div>'+videoGrid(s.videos)+hint()+'</div>';
+}
+function hint(){return '';}
+function importVideos(){ if(window.Android&&Android.importVideos){Android.importVideos();} else {alert('في الأبلكيشن بس');} }
+function downloadVideo(i){ if(window.Android&&Android.download){Android.download(CARD[i].src,fileName(CARD[i].src));} }
+function openCurriculum(){history.pushState({s:'cur'},'');renderCurriculum();}
+function renderCurriculum(){
+  backBtn.classList.add('on');setHdr(D.curriculumTitle,D.curriculumSub);
+  var h='<div class="subgrid">';
+  D.curriculum.forEach(function(c){
+    var has=c.videos.length||c.files.length;
+    h+='<div class="sub'+(has?'':' empty')+'" onclick="openSubject(\''+c.id+'\')"><div class="dot"></div><div><div class="nm">'+esc(c.title)+'</div><div class="en">'+esc(c.en)+'</div></div><div class="mt">'+
+    (c.videos.length?'<span><b>'+c.videos.length+'</b> فيديو</span>':'')+(c.files.length?'<span><b>'+c.files.length+'</b> ملف</span>':'')+(!has?'<span>فاضي</span>':'')+'</div></div>';
+  });
+  h+='</div>';
+  if(D.misc&&D.misc.length){h+='<div class="files"><h4>ملفات متنوعة</h4>';D.misc.forEach(function(f,i){h+=fileRow(f);});h+='</div>';}
+  view.innerHTML=h;
+}
+function openSubject(id){history.pushState({s:'sub',id:id},'');renderSubject(id);}
+function renderSubject(id){
+  var c=D.curriculum.filter(function(x){return x.id===id;})[0];
+  backBtn.classList.add('on');setHdr(c.title,c.en);
+  var h='<div>';
+  if(c.videos.length){
+    CARD=c.videos;
+    h+='<div class="vgrid">';
+    c.videos.forEach(function(v,i){
+      var cls=v.vertical?'vcard':'vcard h';
+      var poster=v.cover?'<img src="'+esc(v.cover)+'" alt="">':'<div class="ph"><span>MR.CAR</span></div>';
+      var mate=(c.files&&c.files[i])?c.files[i]:null;
+      h+='<article class="'+cls+'" id="card'+i+'"><div class="poster" onclick="playVideo('+i+')">'+poster+'<div class="pl"><i>▶</i></div>'+(v.badge?'<div class="badge">'+esc(v.badge)+'</div>':'')+'</div>'+
+      '<div class="vbody"><h3>'+esc(v.title)+'</h3><div class="acts">'+
+      (v.local===false?
+        '<button class="btn ghost" onclick="importAndRefresh()">استورد الفيديو</button>'
+        :
+        '<button class="btn gold" onclick="playVideo('+i+')">تشغيل</button>'+
+        '<button class="btn ghost" onclick="pickQuality('+i+')">نزّل الفيديو</button>')+'</div>'+
+      (mate?fileRow(mate):'')+
+      (v.caption?captionBlock(v.caption,i):'')+(v.cover?coverBtn(v.cover,i):'')+'</div></article>';
+    });
+    h+='</div>'+hint();
+  } else { h+='<div class="empty">لسه مفيش محاضرات فيديو محفوظة هنا</div>'; }
+  var extra=(c.files&&c.files.length>c.videos.length)?c.files.slice(c.videos.length):[];
+  if(extra.length){h+='<div class="files"><h4>ملفات المحاضرات</h4>';extra.forEach(function(f){h+=fileRow(f);});h+='</div>';}
+  view.innerHTML=h+'</div>';
+}
+var CARD=[];
+function videoGrid(list){
+  CARD=list;
+  var h='<div class="vgrid">';
+  list.forEach(function(v,i){
+    var cls=v.vertical?'vcard':'vcard h';
+    var poster=v.cover?'<img src="'+esc(v.cover)+'" alt="">':'<div class="ph"><span>MR.CAR</span></div>';
+    h+='<article class="'+cls+'" id="card'+i+'"><div class="poster" onclick="playVideo('+i+')">'+poster+'<div class="pl"><i>▶</i></div>'+(v.badge?'<div class="badge">'+esc(v.badge)+'</div>':'')+'</div>'+
+    '<div class="vbody"><h3>'+esc(v.title)+'</h3><div class="acts">'+
+    '<button class="btn gold" onclick="playVideo('+i+')">تشغيل</button>'+
+    '<button class="btn ghost" onclick="dlVideo(\''+esc(v.src)+'\',\''+esc(fileName(v.src))+'\')">نزّل الفيديو</button></div>'+
+    (v.caption?captionBlock(v.caption,i):'')+(v.cover?coverBtn(v.cover,i):'')+'</div></article>';
+  });
+  return h+'</div>';
+}
+function fileName(p){var a=p.split('/');return a[a.length-1];}
+function coverBtn(src,i){return '<button class="copy dl" onclick="event.stopPropagation();dlCover(\''+esc(src)+'\')">نزّل الكوفر</button>';}
+function dlCover(src){ if(window.Android&&Android.download){Android.download(src,fileName(src));} }
+function captionBlock(txt,i){return '<details class="cap"><summary>الكابشن</summary><pre id="cap'+i+'">'+esc(txt)+'</pre><button class="copy" onclick="copyCap('+i+',this)">نسخ الكابشن</button></details>';}
+function fileRow(f){return '<div class="file" onclick="openPdf(\''+esc(f.src)+'\',\''+esc(fileName(f.src))+'\')"><div class="fi">PDF</div><div class="fn">'+esc(f.title)+'</div><div class="fs">'+'<bdi>'+esc(f.size||'')+'</bdi>'+'</div></div>';}
+function openFull(src,title){
+  var w=document.getElementById('fsview');
+  if(!w){w=document.createElement('div');w.id='fsview';document.body.appendChild(w);}
+  var sp=[0.75,1,1.25,1.5,2].map(function(r){return '<button class="spd'+(r===1?' on':'')+'" onclick="setSpeed(this,'+r+')">'+r+'×</button>';}).join('');
+  w.innerHTML='<button class="fsx" onclick="closeFull()">✕</button><video controls playsinline autoplay src="'+esc(src)+'"></video>'+
+    '<div class="fsz">'+esc(title||'')+'</div><div class="fsc">'+sp+'</div>';
+  w.classList.add('on');
+  var v=w.querySelector('video');
+  try{ v.play(); }catch(e){}
+  try{ if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); } }catch(e){}
+  try{ if(v.requestFullscreen){ v.requestFullscreen().catch(function(){}); } }catch(e){}
+}
+
+function setSpeed(btn,r){
+  var w=document.getElementById('fsview'); if(!w) return;
+  var v=w.querySelector('video'); if(!v) return;
+  try{ v.playbackRate=r; }catch(e){}
+  var all=w.querySelectorAll('.spd');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+  btn.classList.add('on');
+}
+
+function closeFull(){
+  var w=document.getElementById('fsview');
+  if(!w)return;
+  var v=w.querySelector('video'); if(v){try{v.pause();}catch(e){} v.removeAttribute('src'); v.load();}
+  w.classList.remove('on'); w.innerHTML='';
+}
+
+function pickQuality(i){
+  var v=CARD[i]; if(!v) return;
+  var list=(v.variants&&v.variants.length)?v.variants:[{label:'النسخة الأصلية',src:v.src,size:v.size}];
+  var w=document.getElementById('qsheet');
+  if(!w){w=document.createElement('div');w.id='qsheet';document.body.appendChild(w);}
+  var h='<div class="qbox"><h4>'+esc(v.title)+'</h4><p>اختار الجودة اللي تحب تنزّلها:</p>';
+  list.forEach(function(q,k){
+    var sz=q.size?(' · '+q.size+' ميجا'):'';
+    h+='<button class="qrow" onclick="doDownload('+i+','+k+')"><span>'+esc(q.label||('جودة '+(k+1)))+'</span><bdi>'+esc(sz.replace(' · ',''))+'</bdi></button>';
+  });
+  h+='<button class="qcancel" onclick="closeQuality()">إلغاء</button></div>';
+  w.innerHTML=h; w.classList.add('on');
+}
+function closeQuality(){var w=document.getElementById('qsheet'); if(w){w.classList.remove('on'); w.innerHTML='';}}
+function doDownload(i,k){
+  var v=CARD[i]; if(!v) return;
+  var list=(v.variants&&v.variants.length)?v.variants:[{label:'',src:v.src,size:v.size}];
+  var q=list[k]||list[0];
+  closeQuality();
+  dlVideo(q.src, fileName(q.src||v.src));
+}
+
+function dlVideo(src,name){
+  if(window.Android&&Android.downloadUrl&&/^https?:/i.test(src)){Android.downloadUrl(src,name);return;}
+  if(window.Android&&Android.download){Android.download(src,name);return;}
+  var a=document.createElement('a');a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function playVideo(i){
+  var item=CARD[i];
+  if(!item)return;
+  openFull(item.src,item.title);
+}
+function openPdf(src,name){
+  if(window.Android&&Android.openPdf){Android.openPdf(src,name);}
+  else{var a=document.createElement('a');a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+}
+function dl(src,name,kind){
+  if(window.Android&&Android.save){Android.save(src,name,kind);}
+  else{var a=document.createElement('a');a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+}
+function copyCap(i,btn){
+  var t=document.getElementById('cap'+i).textContent;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    var o=btn.textContent;btn.textContent='اتنسخ';setTimeout(function(){btn.textContent=o;},1400);
+  }catch(e){}
+}
+function route(st){
+  if(!st||st.s==='home')renderHome();
+  else if(st.s==='qaher')renderQaher();
+  else if(st.s==='series')renderSeries(st.id);
+  else if(st.s==='cur')renderCurriculum();
+  else if(st.s==='sub')renderSubject(st.id);
+}
+
+// ---- optional remote library: appends new items, never replaces ----------
+function mergeRemote(){
+  var raw=null;
+  try{ raw=(window.Android&&Android.getRemoteList)?Android.getRemoteList():null; }catch(e){ raw=null; }
+  if(!raw) return false;
+  var d; try{ d=JSON.parse(raw); }catch(e){ return false; }
+  if(!d||!d.sections||!d.sections.length) return false;
+  var seen={};
+  D.curriculum.forEach(function(c){(c.videos||[]).forEach(function(v){if(v.src)seen[v.src]=1;});(c.files||[]).forEach(function(f){if(f.src)seen[f.src]=1;});});
+  D.qaher.forEach(function(s){(s.videos||[]).forEach(function(v){if(v.src)seen[v.src]=1;});});
+  var added=0;
+  d.sections.forEach(function(rs){
+    var target=null;
+    if(rs.kind==='qaher'){
+      target=D.qaher.filter(function(x){return x.id===rs.id;})[0];
+      if(!target){ target={id:rs.id||('r'+D.qaher.length),title:rs.title||'',en:'',note:'',videos:[]}; D.qaher.push(target); }
+    }else{
+      target=D.curriculum.filter(function(x){return x.id===rs.id;})[0];
+      if(!target){ target={id:rs.id||('r'+D.curriculum.length),title:rs.title||'',en:rs.en||'',videos:[],files:[]}; D.curriculum.push(target); }
+    }
+    target.videos=target.videos||[]; target.files=target.files||[];
+    (rs.videos||[]).forEach(function(v){ if(!v||!v.src||seen[v.src])return; seen[v.src]=1; v.local=true; target.videos.push(v); added++; });
+    (rs.files||[]).forEach(function(f){ if(!f||!f.src||seen[f.src])return; seen[f.src]=1; target.files.push(f); added++; });
+  });
+  if(added){ try{ route(history.state||{s:'home'}); }catch(e){} }
+  return added>0;
+}
+
+function loadImported(){
+  var raw=null;
+  try{ raw=(window.Android&&Android.getImported)?Android.getImported():null; }catch(e){ raw=null; }
+  if(!raw) return false;
+  var list; try{ list=JSON.parse(raw); }catch(e){ return false; }
+  if(!list||!list.length) return false;
+  var sec=D.curriculum.filter(function(x){return x.id==='mine';})[0];
+  if(!sec){ sec={id:'mine',title:'على تليفونك',en:'Imported',videos:[],files:[]}; D.curriculum.unshift(sec); }
+  var have={};
+  sec.videos.forEach(function(v){ have[v.src]=1; });
+  var added=0;
+  list.forEach(function(it){
+    var src='https://mrcar.local/v/'+encodeURIComponent(it.name);
+    if(have[src]) return;
+    have[src]=1;
+    sec.videos.push({title:it.name.replace(/\.[a-z0-9]+$/i,''),src:src,cover:'',caption:'',vertical:false,local:true,size:it.size,imported:true});
+    added++;
+  });
+  if(added){ try{ route(history.state||{s:'home'}); }catch(e){} }
+  return added>0;
+}
+function importAndRefresh(){ importVideos(); var n=0; var t=setInterval(function(){ n++; loadImported(); if(n>20) clearInterval(t); }, 1500); }
+
+window.onRemoteListReady=function(){ mergeRemote(); };
+try{ mergeRemote(); }catch(e){}
+try{ loadImported(); }catch(e){}
+setTimeout(function(){ try{ mergeRemote(); }catch(e){} }, 1500);
+setTimeout(function(){ try{ mergeRemote(); }catch(e){} }, 5000);
+
+window.addEventListener('popstate',function(e){route(e.state);});
+history.replaceState({s:'home'},'');
+renderHome();
+function checkReady(){
+  if(!window.Android||!Android.ready){return;}
+  if(Android.ready()){document.getElementById('prep').classList.remove('on');return;}
+  document.getElementById('prep').classList.add('on');
+  setTimeout(checkReady,1500);
+}
+checkReady();
+</script>
+</body></html>
