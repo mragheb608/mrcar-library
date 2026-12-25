@@ -845,8 +845,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 6.1,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/terminology-lecture-07-central-nervous-system-terms.mp4",
+     "size": 9.0,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/terminology-lecture-07-central-nervous-system-terms-rebuilt.mp4",
      "title": "محاضرة 7 — Central nervous system terms",
      "vertical": false
     },
@@ -877,6 +877,6 @@
    ]
   }
  ],
- "updated": "2026-12-25T22:51:12Z",
+ "updated": "2026-12-25T22:52:57Z",
  "version": 1
 }
