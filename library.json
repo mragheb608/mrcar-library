@@ -639,8 +639,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 2.9,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/orientation-lecture-06-liquid-preparations.mp4",
+     "size": 5.0,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/orientation-lecture-06-liquid-preparations-rebuilt.mp4",
      "title": "محاضرة 6 — Liquid preparations",
      "vertical": false
     },
@@ -877,6 +877,6 @@
    ]
   }
  ],
- "updated": "2026-12-25T22:35:59Z",
+ "updated": "2026-12-25T22:39:02Z",
  "version": 1
 }
