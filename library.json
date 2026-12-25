@@ -647,8 +647,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 3.8,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/orientation-lecture-07-topical-dosage-forms.mp4",
+     "size": 6.4,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/orientation-lecture-07-topical-dosage-forms-rebuilt.mp4",
      "title": "محاضرة 7 — Topical dosage forms",
      "vertical": false
     },
@@ -877,6 +877,6 @@
    ]
   }
  ],
- "updated": "2026-12-25T22:39:02Z",
+ "updated": "2026-12-25T22:39:13Z",
  "version": 1
 }
