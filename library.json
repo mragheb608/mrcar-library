@@ -797,8 +797,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 6.3,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/terminology-lecture-01-introduction-to-medical-terminology.mp4",
+     "size": 9.0,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/terminology-lecture-01-introduction-to-medical-terminology-rebuilt.mp4",
      "title": "محاضرة 1 — Introduction to medical terminology",
      "vertical": false
     },
@@ -877,6 +877,6 @@
    ]
   }
  ],
- "updated": "2026-12-25T22:39:13Z",
+ "updated": "2026-12-25T22:42:24Z",
  "version": 1
 }
