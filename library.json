@@ -323,8 +323,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 16.6,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/analytical-manar-lecture-06-titration-curves-cases-polyprotic.mp4",
+     "size": 9.6,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/ana6v2-rebuilt.mp4",
      "title": "منار — محاضرة 6 — منحنيات المعايرة والحالات الأربعة",
      "vertical": false
     },
@@ -885,6 +885,6 @@
    ]
   }
  ],
- "updated": "2026-12-27T12:49:59Z",
+ "updated": "2026-12-27T12:51:41Z",
  "version": 1
 }
