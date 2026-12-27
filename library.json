@@ -402,8 +402,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 8.7,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/analytical-ahmed-lecture-05-equilibrium-constants-ka-kb-kw-ph.mp4",
+     "size": 8.4,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/ahmed5v2-rebuilt.mp4",
      "title": "محاضرة 5 — ثوابت الاتزان: Ka و Kb و Kw و pH",
      "vertical": false
     },
@@ -885,6 +885,6 @@
    ]
   }
  ],
- "updated": "2026-12-27T13:18:47Z",
+ "updated": "2026-12-27T13:21:06Z",
  "version": 1
 }
