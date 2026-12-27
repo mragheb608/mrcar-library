@@ -347,8 +347,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 15.9,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/analytical-manar-lecture-10-salts-formol-back-titration-kjeldahl-biphasic.mp4",
+     "size": 11.9,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/ana10v2-rebuilt.mp4",
      "title": "منار — محاضرة 10 — تقدير الأملاح والأحماض وكيلدال",
      "vertical": false
     },
@@ -885,6 +885,6 @@
    ]
   }
  ],
- "updated": "2026-12-27T13:02:26Z",
+ "updated": "2026-12-27T13:10:12Z",
  "version": 1
 }
