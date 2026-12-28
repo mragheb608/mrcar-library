@@ -372,7 +372,7 @@
      "caption": "",
      "cover": "",
      "size": 25.1,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/laws-analytical.mp4",
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/laws-analytical-v2.mp4",
      "title": "القوانين — 27 قانون في الكيمياء التحليلية بالحل",
      "vertical": false
     }
@@ -901,6 +901,6 @@
    ]
   }
  ],
- "updated": "2026-12-28T06:33:01Z",
+ "updated": "2026-12-28T06:38:24Z",
  "version": 1
 }
