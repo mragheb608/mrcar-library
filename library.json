@@ -323,8 +323,8 @@
     {
      "caption": "",
      "cover": "",
-     "size": 9.6,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/ana6v2-rebuilt.mp4",
+     "size": 11.5,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/ana6v3-page.mp4",
      "title": "منار — محاضرة 6 — منحنيات المعايرة والحالات الأربعة",
      "vertical": false
     },
@@ -885,6 +885,6 @@
    ]
   }
  ],
- "updated": "2026-12-28T00:22:37Z",
+ "updated": "2026-12-28T00:30:27Z",
  "version": 1
 }
