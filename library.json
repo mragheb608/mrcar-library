@@ -481,6 +481,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 60.7,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-exam-points-7-lectures.mp4",
+     "title": "الفيديو الشامل — نقاط الامتحان في 7 محاضرات — 41 دقيقة",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 58.5,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-full-105-questions.mp4",
      "title": "الفيديو الكامل — 105 سؤال بترجمة وشرح — من محاضرة 1 لـ 7",
@@ -973,6 +981,6 @@
    ]
   }
  ],
- "updated": "2026-12-29T20:25:44Z",
+ "updated": "2026-12-29T23:53:40Z",
  "version": 1
 }
