@@ -533,6 +533,14 @@
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-lecture-07-student-behavior.mp4",
      "title": "محاضرة 7 — سلوك الطالب ولوائح الجامعة",
      "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
+     "size": 6.9,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-mcq-lecture-01.mp4",
+     "title": "محاضرة 1 — أسئلة MCQ محلولة — 15 سؤال",
+     "vertical": false
     }
    ]
   },
@@ -909,6 +917,6 @@
    ]
   }
  ],
- "updated": "2026-12-28T08:25:54Z",
+ "updated": "2026-12-29T17:48:55Z",
  "version": 1
 }
