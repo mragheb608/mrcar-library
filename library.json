@@ -541,6 +541,14 @@
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-mcq-lecture-01.mp4",
      "title": "محاضرة 1 — أسئلة MCQ محلولة — 15 سؤال",
      "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
+     "size": 6.3,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/human-rights-mcq-lecture-02.mp4",
+     "title": "محاضرة 2 — أسئلة MCQ محلولة — 15 سؤال",
+     "vertical": false
     }
    ]
   },
@@ -917,6 +925,6 @@
    ]
   }
  ],
- "updated": "2026-12-29T17:48:55Z",
+ "updated": "2026-12-29T17:54:09Z",
  "version": 1
 }
