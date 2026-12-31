@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 26.2,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l34.mp4",
+     "title": "محاضرة 3 و4 — شرح تفصيلي (الزوائد الجلدية والأنسجة الأساسية، الأنسجة الوعائية والغدد)",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 22.5,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l02.mp4",
      "title": "محاضرة 2 — شرح تفصيلي (المواد الإرتكازية والأنسجة والبشرة)",
@@ -1005,6 +1013,6 @@
    ]
   }
  ],
- "updated": "2026-12-31T14:17:03Z",
- "version": 5
+ "updated": "2026-12-31T14:30:08Z",
+ "version": 6
 }
