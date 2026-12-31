@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 22.5,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l02.mp4",
+     "title": "محاضرة 2 — شرح تفصيلي (المواد الإرتكازية والأنسجة والبشرة)",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 60.5,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l01.mp4",
      "title": "محاضرة 1 — شرح تفصيلي (تركيب الخلية ووظائفها)",
@@ -997,6 +1005,6 @@
    ]
   }
  ],
- "updated": "2026-12-31T14:04:21Z",
- "version": 4
+ "updated": "2026-12-31T14:17:03Z",
+ "version": 5
 }
