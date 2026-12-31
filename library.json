@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 26.2,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-leda-l05-part1.mp4",
+     "title": "محاضرة 5 — شرح تفصيلي (شكل الورقة) — الجزء الأول: سلايد 1-28",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 54.7,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-questions-all.mp4",
      "title": "الفيديو الشامل — كل أسئلة المحاضرات العشرة — 39 دقيقة",
@@ -989,6 +997,6 @@
    ]
   }
  ],
- "updated": "2026-12-31T22:07:15Z",
- "version": 10
+ "updated": "2026-12-31T22:43:13Z",
+ "version": 11
 }
