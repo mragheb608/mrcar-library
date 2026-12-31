@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 54.7,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-questions-all.mp4",
+     "title": "الفيديو الشامل — كل أسئلة المحاضرات العشرة — 39 دقيقة",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 17.2,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-lecture-01-cell-structure-and-function.mp4",
      "title": "محاضرة 1 — تركيب الخلية ووظائفها",
@@ -981,6 +989,6 @@
    ]
   }
  ],
- "updated": "2026-12-29T23:53:40Z",
+ "updated": "2026-12-31T07:33:16Z",
  "version": 1
 }
