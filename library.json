@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 60.5,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l01.mp4",
+     "title": "محاضرة 1 — شرح تفصيلي (تركيب الخلية ووظائفها)",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 54.7,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-questions-all.mp4",
      "title": "الفيديو الشامل — كل أسئلة المحاضرات العشرة — 39 دقيقة",
@@ -989,6 +997,6 @@
    ]
   }
  ],
- "updated": "2026-12-31T13:18:00Z",
- "version": 3
+ "updated": "2026-12-31T14:04:21Z",
+ "version": 4
 }
