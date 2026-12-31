@@ -93,6 +93,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 24.3,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l06.mp4",
+     "title": "محاضرة 6 — شرح تفصيلي (تكملة شكل الورقة وتشريحها)",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 31.9,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-detailed-l05.mp4",
      "title": "محاضرة 5 — شرح تفصيلي (شكل الورقة)",
@@ -1021,6 +1029,6 @@
    ]
   }
  ],
- "updated": "2026-12-31T14:40:00Z",
- "version": 7
+ "updated": "2026-12-31T14:47:07Z",
+ "version": 8
 }
