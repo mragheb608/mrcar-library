@@ -93,22 +93,6 @@
     {
      "caption": "",
      "cover": "",
-     "size": 27.6,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-leda-l34.mp4",
-     "title": "محاضرة 3 — الزوائد الجلدية والأنسجة الأساسية (سلايد 1-19)",
-     "vertical": false
-    },
-    {
-     "caption": "",
-     "cover": "",
-     "size": 26.2,
-     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-leda-l05-part1.mp4",
-     "title": "محاضرة 5 — شرح تفصيلي (شكل الورقة) — الجزء الأول: سلايد 1-28",
-     "vertical": false
-    },
-    {
-     "caption": "",
-     "cover": "",
      "size": 54.7,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-questions-all.mp4",
      "title": "الفيديو الشامل — كل أسئلة المحاضرات العشرة — 39 دقيقة",
@@ -141,6 +125,14 @@
     {
      "caption": "",
      "cover": "",
+     "size": 27.6,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-leda-l34.mp4",
+     "title": "محاضرة 3 — شرح تفصيلي (الزوائد الجلدية والأنسجة الأساسية) — سلايد 1-19",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
      "size": 10.5,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-lecture-04-vascular-bundles-secretory-tissues.mp4",
      "title": "محاضرة 4 — الأنسجة الوعائية والحزم والغدد",
@@ -152,6 +144,14 @@
      "size": 15.1,
      "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-lecture-05-leaf-morphology.mp4",
      "title": "محاضرة 5 — شكل الورقة",
+     "vertical": false
+    },
+    {
+     "caption": "",
+     "cover": "",
+     "size": 26.2,
+     "src": "https://github.com/mragheb608/mrcar-library/releases/download/v1/medicinal-leda-l05-part1.mp4",
+     "title": "محاضرة 5 — شرح تفصيلي (شكل الورقة) — الجزء الأول: سلايد 1-28",
      "vertical": false
     },
     {
@@ -1005,6 +1005,6 @@
    ]
   }
  ],
- "updated": "2027-01-01T22:26:28Z",
- "version": 12
+ "updated": "2027-01-02T05:52:14Z",
+ "version": 13
 }
